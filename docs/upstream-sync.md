@@ -1,10 +1,10 @@
 # Upstream sync review
 
-- Upstream version: `0.15.42`
+- Upstream version: `0.15.51`
 - Previous source: `2776ddd2355d6d6c8747d3964600f28daf62f049`
-- Proposed source: `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`
-- Source tree: `ca1f48a4c8565485745aab0e6ce6145b176c4bf8`
-- [Upstream comparison](https://github.com/cursor/plugins/compare/2776ddd2355d6d6c8747d3964600f28daf62f049...bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7) (filter to `pstack/`)
+- Proposed source: `8b41f6814e682e6c9614ab8537724a0dc72bdc3a`
+- Source tree: `defc4895e1ba72b7192d051a9560ee9d0c6ad363`
+- [Upstream comparison](https://github.com/cursor/plugins/compare/2776ddd2355d6d6c8747d3964600f28daf62f049...8b41f6814e682e6c9614ab8537724a0dc72bdc3a) (filter to `pstack/`)
 
 This candidate was prepared without running upstream code. Review all instruction changes and CI before merging.
 
@@ -14,52 +14,202 @@ The upstream pin and package version have not advanced. Resolve these items, the
 - `".cursor-plugin/plugin.json"`: Port-owned file retained; review upstream changes manually
 - `"README.md"`: Port-owned file retained; review upstream changes manually
 - `"agents/comment-sicko.md"`: Port-owned file retained; review upstream changes manually
+- `"agents/poteto-agent.md"`: Port-owned file retained; review upstream changes manually
 - `"automations/benny/FOR_AGENTS.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"automations/benny/skills/setup-benny/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"docs/guide/01-setup.md"`: File was omitted from the port; review before importing
 - `"docs/guide/02-poteto-mode.md"`: File was omitted from the port; review before importing
 - `"docs/guide/03-understand.md"`: File was omitted from the port; review before importing
 - `"docs/guide/04-design.md"`: File was omitted from the port; review before importing
+- `"docs/guide/05-build-and-clean.md"`: File was omitted from the port; review before importing
+- `"docs/guide/06-verify-and-ship.md"`: File was omitted from the port; review before importing
+- `"docs/guide/07-overnight.md"`: File was omitted from the port; review before importing
+- `"docs/guide/09-make-it-yours.md"`: File was omitted from the port; review before importing
 - `"docs/guide/10-recipes-and-pitfalls.md"`: File was omitted from the port; review before importing
 - `"docs/harness/claude-code.md"`: File was omitted from the port; review before importing
 - `"skills/architect/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/arena/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/how/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/no-comments/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/no-prose/SKILL.md"`: Skill inventory changed; adapt Codex metadata, catalog and validators
 - `"skills/poteto-help/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-help/references/recipes.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/poteto-mode/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/autonomous-run.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/autopilot-full.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/babysit.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/poteto-mode/playbooks/bug-fix.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/eval.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/poteto-mode/playbooks/feature.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/poteto-mode/playbooks/hillclimb.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/poteto-mode/playbooks/multi-phase-plan.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/opening-a-pr.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/orchestrate.md"`: Conflicting addition or deletion
 - `"skills/poteto-mode/playbooks/perf-issue.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/poteto-mode/playbooks/refactoring.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/session-pickup.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/playbooks/shipping.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/poteto-mode/scripts/check-plan.mjs"`: Conflicting addition or deletion
+- `"skills/poteto-mode/scripts/check-plan.test.ts"`: Conflicting addition or deletion
+- `"skills/principle-build-the-lever/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/recall/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/reflect/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/reflect/references/divergent-reviewer.md"`: Conflicting addition or deletion
+- `"skills/reflect/references/judgment-reviewer.md"`: Conflicting addition or deletion
+- `"skills/reflect/references/synthesizer.md"`: Conflicting addition or deletion
+- `"skills/reflect/references/tooling-reviewer.md"`: Conflicting addition or deletion
+- `"skills/reframe/SKILL.md"`: Skill inventory changed; adapt Codex metadata, catalog and validators
 - `"skills/setup-pstack/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"skills/statechart/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/swarm/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
 - `"skills/why/SKILL.md"`: Overlapping changes; Codex file retained without conflict markers
+- `"Package validation"`: Run python3 scripts/validate.py and resolve its failures
 
 ## Applied file changes
 
 - `"automations/benny/skills/reproduce-and-fix-issues/SKILL.md"`
 - `"automations/benny/skills/triage-issue-reports/SKILL.md"`
+- `"skills/architect/references/design-red-flags.md"`
+- `"skills/architect/references/rationale-template.md"`
+- `"skills/architect/references/runner-prompt.md"`
+- `"skills/automate-me/SKILL.md"`
+- `"skills/benchmark-checklist/SKILL.md"`
 - `"skills/blast-radius/SKILL.md"`
+- `"skills/figure-it-out/SKILL.md"`
 - `"skills/how/references/explainer-prompt.md"`
 - `"skills/how/references/explorer-prompt.md"`
+- `"skills/no-prose/SKILL.md"`
+- `"skills/poteto-mode/playbooks/autopilot-stack.md"`
 - `"skills/poteto-mode/playbooks/investigation.md"`
-- `"skills/recall/SKILL.md"`
-- `"skills/reflect/references/synthesizer.md"`
+- `"skills/poteto-mode/playbooks/runtime-forensics.md"`
+- `"skills/poteto-mode/playbooks/trace-forensics.md"`
+- `"skills/poteto-mode/playbooks/worktree-cleanup.md"`
+- `"skills/poteto-mode/scripts/package.json"`
+- `"skills/poteto-mode/worker.md"`
+- `"skills/principle-attack-the-premise/SKILL.md"`
+- `"skills/principle-boundary-discipline/SKILL.md"`
+- `"skills/principle-explain-the-number/SKILL.md"`
+- `"skills/principle-fix-root-causes/SKILL.md"`
+- `"skills/principle-foundational-thinking/SKILL.md"`
+- `"skills/principle-make-operations-idempotent/SKILL.md"`
+- `"skills/principle-minimize-reader-load/SKILL.md"`
+- `"skills/principle-model-the-domain/SKILL.md"`
+- `"skills/principle-prove-it-works/SKILL.md"`
+- `"skills/principle-separate-before-serializing-shared-state/SKILL.md"`
+- `"skills/principle-sequence-verifiable-units/SKILL.md"`
+- `"skills/principle-test-behavior-not-implementation/SKILL.md"`
+- `"skills/principle-type-system-discipline/SKILL.md"`
+- `"skills/reframe/SKILL.md"`
 - `"skills/sharpen/SKILL.md"`
+- `"skills/show-me-your-work/SKILL.md"`
+- `"skills/statechart/references/render.md"`
 - `"skills/statechart/scripts/backends/mermaid.ts"`
+- `"skills/statechart/scripts/frontends/dot.ts"`
+- `"skills/statechart/scripts/janitor.ts"`
+- `"skills/statechart/scripts/kill.ts"`
+- `"skills/statechart/scripts/lean/Extract.lean"`
+- `"skills/statechart/scripts/lean/backends/lemma-chart.ts"`
+- `"skills/statechart/scripts/lean/backends/mermaid.ts"`
+- `"skills/statechart/scripts/lean/backends/proof-chart.ts"`
+- `"skills/statechart/scripts/lean/backends/report.ts"`
+- `"skills/statechart/scripts/lean/frontends/facts.ts"`
+- `"skills/statechart/scripts/lean/frontends/view.ts"`
+- `"skills/statechart/scripts/lean/ir.ts"`
+- `"skills/statechart/scripts/lean/passes/attribute.ts"`
+- `"skills/statechart/scripts/lean/passes/blocks.ts"`
+- `"skills/statechart/scripts/lean/passes/budget.ts"`
+- `"skills/statechart/scripts/lean/passes/check.ts"`
+- `"skills/statechart/scripts/lean/passes/contract.ts"`
+- `"skills/statechart/scripts/lean/passes/fold.ts"`
+- `"skills/statechart/scripts/lean/passes/inline.ts"`
+- `"skills/statechart/scripts/lean/passes/mark.ts"`
+- `"skills/statechart/scripts/lean/passes/reduce.ts"`
+- `"skills/statechart/scripts/lean/passes/trust.ts"`
+- `"skills/statechart/scripts/lean/passes/view-lemmas.ts"`
+- `"skills/statechart/scripts/lean/pipeline.ts"`
+- `"skills/statechart/scripts/lean/run.ts"`
+- `"skills/statechart/scripts/lean/toolchain.ts"`
 - `"skills/statechart/scripts/run.ts"`
+- `"skills/statechart/scripts/statechart.ts"`
 - `"skills/statechart/scripts/test/chart.test.ts"`
 - `"skills/statechart/scripts/test/cli.test.ts"`
 - `"skills/statechart/scripts/test/corpus.test.ts"`
 - `"skills/statechart/scripts/test/corpus/Login/chart.mmd"`
 - `"skills/statechart/scripts/test/drawn.ts"`
 - `"skills/statechart/scripts/test/labels.ts"`
+- `"skills/statechart/scripts/test/lean-attribute.test.ts"`
+- `"skills/statechart/scripts/test/lean-cli.test.ts"`
+- `"skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/BranchFold/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/Clean/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/Clean/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/Clean/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/EquationArms/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/Mutual/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/Mutual/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/TermMode/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/TermMode/report.md"`
+- `"skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean"`
+- `"skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit"`
+- `"skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json"`
+- `"skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd"`
+- `"skills/statechart/scripts/test/lean-corpus/WithSorry/report.md"`
+- `"skills/statechart/scripts/test/lean-deps.test.ts"`
+- `"skills/statechart/scripts/test/lean-live.test.ts"`
+- `"skills/statechart/scripts/test/lean-render.test.ts"`
+- `"skills/statechart/scripts/test/lean-steps.test.ts"`
+- `"skills/statechart/scripts/test/lean-view.test.ts"`
+- `"skills/statechart/scripts/test/messages.test.ts"`
+- `"skills/statechart/scripts/test/pipeline.test.ts"`
 - `"skills/statechart/scripts/test/render.test.ts"`
+- `"skills/statechart/scripts/worker.ts"`
 - `"skills/teach/SKILL.md"`
+- `"skills/technical-writing/SKILL.md"`
+- `"skills/unslop/SKILL.md"`
 - `"skills/why/references/epistemics.md"`
 - `"skills/why/references/investigator-prompt.md"`
 - `"skills/why/references/source-playbook.md"`
